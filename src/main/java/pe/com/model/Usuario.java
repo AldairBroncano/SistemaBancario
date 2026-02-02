@@ -10,7 +10,7 @@ public class Usuario {
     private int intentosFallidos;
     private boolean bloqueado;
 
-    public Usuario(int id, String dni, String email, String nombre, String password) {
+    public Usuario(int id,String nombre, String dni, String email,  String password) {
         this.id = id;
         this.dni = dni;
         this.email = email;

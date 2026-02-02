@@ -1,5 +1,6 @@
 package pe.com.service;
 
+import pe.com.model.Cuenta;
 import pe.com.model.Usuario;
 
 import java.util.List;
@@ -7,7 +8,9 @@ import java.util.List;
 public class AuthService {
 
     private List<Usuario> usuarios;
+ //   private List<Cuenta> cuentas;
 
+    private Cuenta cuentas;
     public AuthService(List<Usuario> usuarios) {
         this.usuarios = usuarios;
     }
@@ -17,6 +20,7 @@ public class AuthService {
 
         Usuario usuario = buscarPorEmail(email);
 
+
         if(usuario == null){
             return null; //usuario no existe
         }
@@ -24,6 +28,9 @@ public class AuthService {
         if (usuario.isBloqueado()){
             return null; //usuario bloqueado
         }
+
+
+
 
         if (!usuario.getPassword().equals(password)){
             usuario.setIntentosFallidos(usuario.getIntentosFallidos() +1);

@@ -3,6 +3,7 @@ package pe.com.service;
 import pe.com.model.Cuenta;
 import pe.com.model.Movimiento;
 import pe.com.model.TipoMovimiento;
+import pe.com.model.Usuario;
 
 import java.util.List;
 
@@ -11,14 +12,20 @@ public class CuentaService {
     private List<Movimiento>movimientos;
     private int contadorMovimiento = 1;
 
+   // private Usuario usu;
+
     public CuentaService(List<Movimiento> movimientos) {
         this.movimientos = movimientos;
     }
 
 
+
+
     // ====DEPOSITO====
 
-    public boolean depositar(Cuenta cuenta, double monto){
+    public boolean depositar( Cuenta cuenta, double monto){
+
+
 
         if(!cuenta.isActiva()){
             return false;
@@ -72,8 +79,10 @@ public class CuentaService {
         movimientos.add(mov);
         return true;
 
-        
+
     }
+
+
 
 
 
